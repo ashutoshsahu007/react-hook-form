@@ -1,26 +1,36 @@
 import "./App.css";
 import { useForm } from "react-hook-form";
+import { DevTool } from "@hookform/devtools";
+
+let renderCount = 0;
+
+type FormValues = {
+  username: string;
+  email: string;
+  channel: string;
+};
 
 function YoutubeForm() {
-  const form = useForm();
+  const form = useForm<FormValues>();
 
-  const { register } = form;
+  const { register, control, handleSubmit } = form;
 
-  const field = register("username");
+  const FormSubmit = (data: FormValues) => {
+    console.log(data, "data");
+  };
 
-  console.log(field, "field");
+  renderCount++;
 
   return (
     <div>
-      <form>
+      <h1>Youtube Form {renderCount / 2}</h1>
+      <form onSubmit={handleSubmit(FormSubmit)}>
         <label htmlFor="username">Username</label>
         <input
           type="text"
           id="username"
           {...register("username")}
-          onChange={(e) => {
-            console.log("typing", e.target.value);
-          }}
+          onChange={(e) => console.log("typing", e.target.value)}
         />
 
         <label htmlFor="email">Email</label>
@@ -29,8 +39,9 @@ function YoutubeForm() {
         <label htmlFor="channel">Channel</label>
         <input type="text" id="channel" {...register("channel")} />
 
-        <button>Submit</button>
+        <button type="submit">Submit</button>
       </form>
+      <DevTool control={control} />
     </div>
   );
 }
